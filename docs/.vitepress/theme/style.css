@@ -77,3 +77,114 @@
 .vp-doc h1:first-child {
   display: none;
 }
+
+/* RTL support for Arabic */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .vp-doc table {
+  text-align: right;
+}
+
+[dir="rtl"] .vp-doc blockquote {
+  border-left: none;
+  border-right: 2px solid var(--vp-c-divider);
+  padding-left: 0;
+  padding-right: 1rem;
+}
+
+[dir="rtl"] .header-anchor {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .VPNav .title {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+[dir="rtl"] .VPHero .container .main {
+  text-align: right;
+}
+
+[dir="rtl"] .VPFeatures .container .item {
+  text-align: right;
+}
+
+[dir="rtl"] .search-wrapper .search-icon {
+  left: auto;
+  right: 1rem;
+}
+
+[dir="rtl"] .search-wrapper .search-clear {
+  right: auto;
+  left: 0.75rem;
+}
+
+[dir="rtl"] .search-input {
+  padding: 0.875rem 2.75rem 0.875rem 2.75rem;
+}
+
+[dir="rtl"] .dropdown-panel {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .dropdown-option {
+  text-align: right;
+}
+
+[dir="rtl"] .tag-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .back-link svg,
+[dir="rtl"] .back-link .vp-icon {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .question-card {
+  border-left: 1px solid var(--vp-c-border);
+  border-right: 3px solid var(--vp-c-border);
+}
+
+[dir="rtl"] .card-beginner {
+  border-left-color: var(--vp-c-border);
+  border-right-color: var(--vp-c-green-2);
+}
+
+[dir="rtl"] .card-intermediate {
+  border-left-color: var(--vp-c-border);
+  border-right-color: var(--vp-c-yellow-2);
+}
+
+[dir="rtl"] .card-advanced {
+  border-left-color: var(--vp-c-border);
+  border-right-color: var(--vp-c-red-2);
+}
+
+[dir="rtl"] .card-beginner:hover {
+  border-left-color: var(--vp-c-border);
+  border-right-color: var(--vp-c-green-2);
+}
+
+[dir="rtl"] .card-intermediate:hover {
+  border-left-color: var(--vp-c-border);
+  border-right-color: var(--vp-c-yellow-2);
+}
+
+[dir="rtl"] .card-advanced:hover {
+  border-left-color: var(--vp-c-border);
+  border-right-color: var(--vp-c-red-2);
+}
+
+[dir="rtl"] .filter-btn:first-child {
+  border-radius: 0 6px 6px 0;
+}
+
+[dir="rtl"] .filter-btn:last-child {
+  border-radius: 6px 0 0 6px;
+}

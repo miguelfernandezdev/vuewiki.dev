@@ -38,7 +38,8 @@ export default defineConfig({
 
     const isHome =
       pageData.relativePath === 'index.md' ||
-      pageData.relativePath === 'es/index.md'
+      pageData.relativePath === 'es/index.md' ||
+      pageData.relativePath === 'ar/index.md'
     const title = isHome
       ? 'VueWiki — 170+ Vue.js Interview Questions with Answers'
       : pageData.frontmatter.title || 'VueWiki'
@@ -69,7 +70,7 @@ export default defineConfig({
         .replace(/\.md$/, '')
         .replaceAll('/', '-')
       const outDir = siteConfig.outDir
-      const lang = pageData.relativePath.startsWith('es/') ? 'es' : 'en'
+      const lang = pageData.relativePath.startsWith('es/') ? 'es' : pageData.relativePath.startsWith('ar/') ? 'ar' : 'en'
       const filename = await generateOgImage(
         slug,
         pageData.frontmatter.title,
@@ -90,18 +91,31 @@ export default defineConfig({
 
     if (pageData.relativePath.startsWith('q/')) {
       const esUrl = `${siteUrl}/es/${path}`
+      const arUrl = `${siteUrl}/ar/${path}`
       head.push([
         'link',
         { rel: 'alternate', hreflang: 'en', href: canonicalUrl }
       ])
       head.push(['link', { rel: 'alternate', hreflang: 'es', href: esUrl }])
+      head.push(['link', { rel: 'alternate', hreflang: 'ar', href: arUrl }])
     } else if (pageData.relativePath.startsWith('es/q/')) {
       const enUrl = `${siteUrl}/${path.replace('es/', '')}`
+      const arUrl = `${siteUrl}/ar/${path.replace('es/', '')}`
       head.push([
         'link',
         { rel: 'alternate', hreflang: 'es', href: canonicalUrl }
       ])
       head.push(['link', { rel: 'alternate', hreflang: 'en', href: enUrl }])
+      head.push(['link', { rel: 'alternate', hreflang: 'ar', href: arUrl }])
+    } else if (pageData.relativePath.startsWith('ar/q/')) {
+      const enUrl = `${siteUrl}/${path.replace('ar/', '')}`
+      const esUrl = `${siteUrl}/es/${path.replace('ar/', '')}`
+      head.push([
+        'link',
+        { rel: 'alternate', hreflang: 'ar', href: canonicalUrl }
+      ])
+      head.push(['link', { rel: 'alternate', hreflang: 'en', href: enUrl }])
+      head.push(['link', { rel: 'alternate', hreflang: 'es', href: esUrl }])
     }
 
     if (isQuestion && pageData.frontmatter.title) {
@@ -136,9 +150,9 @@ export default defineConfig({
         details: `
 170 questions covering Vue 3, Composition API, reactivity, components, TypeScript,
 testing, Nuxt, SSR, performance, architecture, and common interview scenarios.
-Available in English and Spanish.
+Available in English, Spanish, and Arabic.
 `.trim(),
-        ignoreFiles: ['index.md', 'es/index.md']
+        ignoreFiles: ['index.md', 'es/index.md', 'ar/index.md']
       })
     ]
   },
@@ -206,6 +220,66 @@ Available in English and Spanish.
           code: '404'
         }
       }
+    },
+    ar: {
+      label: 'العربية',
+      lang: 'ar',
+      dir: 'rtl',
+      description:
+        'أسئلة مقابلات Vue.js مع إجابات وأمثلة على الكود',
+      themeConfig: {
+        returnToTopLabel: 'العودة إلى الأعلى',
+        sidebarMenuLabel: 'القائمة',
+        darkModeSwitchLabel: 'المظهر',
+        lightModeSwitchTitle: 'التبديل إلى المظهر الفاتح',
+        darkModeSwitchTitle: 'التبديل إلى المظهر الداكن',
+        outline: {
+          label: 'في هذه الصفحة'
+        },
+        docFooter: {
+          prev: 'الصفحة السابقة',
+          next: 'الصفحة التالية'
+        },
+        lastUpdated: {
+          text: 'آخر تحديث'
+        },
+        editLink: {
+          pattern:
+            'https://github.com/miguelfernandezdev/vuewiki.dev/edit/main/docs/:path',
+          text: 'اقترح تغييرات على هذه الصفحة'
+        },
+        footer: {
+          message: 'منشور تحت رخصة MIT.',
+          copyright: 'حقوق النشر © 2026-الحالي Miguel Fernández Carratalá'
+        },
+        nav: [
+          { text: 'الأسئلة', link: '/ar/', activeMatch: '^/ar/$' },
+          { text: 'حسب الصعوبة', link: '/ar/questions' },
+          { text: 'بطاقات التعلم', link: '/ar/flashcards' },
+          { text: 'الموارد', link: '/ar/resources' },
+          {
+            text: 'روابط',
+            items: [
+              {
+                text: 'المساهمة',
+                link: 'https://github.com/miguelfernandezdev/vuewiki.dev/blob/main/CONTRIBUTING.md'
+              },
+              {
+                text: 'سجل التغييرات',
+                link: 'https://github.com/miguelfernandezdev/vuewiki.dev/commits/main'
+              }
+            ]
+          }
+        ],
+        notFound: {
+          title: 'الصفحة غير موجودة',
+          quote:
+            'ولكن إذا لم تغير اتجاهك وواصلت البحث، فقد ينتهي بك الأمر حيث لا تريد الذهاب.',
+          linkLabel: 'اذهب إلى البداية',
+          linkText: 'خذني إلى البداية',
+          code: '404'
+        }
+      }
     }
   },
 
@@ -230,6 +304,25 @@ Available in English and Spanish.
                   selectText: 'para seleccionar',
                   navigateText: 'para navegar',
                   closeText: 'para cerrar'
+                }
+              }
+            }
+          },
+          ar: {
+            translations: {
+              button: {
+                buttonText: 'بحث',
+                buttonAriaLabel: 'بحث'
+              },
+              modal: {
+                displayDetails: 'عرض القائمة المفصلة',
+                resetButtonTitle: 'مسح البحث',
+                backButtonTitle: 'إغلاق البحث',
+                noResultsText: 'لا توجد نتائج لـ',
+                footer: {
+                  selectText: 'للاختيار',
+                  navigateText: 'للتنقل',
+                  closeText: 'للإغلاق'
                 }
               }
             }

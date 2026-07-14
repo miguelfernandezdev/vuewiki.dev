@@ -11,7 +11,7 @@ const route = useRoute()
 const { isRead, markRead, toggleRead: _toggleRead } = useReadTracker()
 
 const isQuestion = computed(() => !!frontmatter.value.difficulty)
-const backUrl = computed(() => (lang.value === 'es' ? '/es/' : '/'))
+const backUrl = computed(() => lang.value === 'es' ? '/es/' : lang.value === 'ar' ? '/ar/' : '/')
 const questionUrl = computed(() => route.path)
 
 onMounted(() => {

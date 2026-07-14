@@ -28,7 +28,7 @@ const messages: Record<string, Record<string, any>> = {
   hi
 }
 
-export const completedLocales = new Set(['en', 'es'])
+export const completedLocales = new Set(['en', 'es', 'ar'])
 
 export const translationIssues: Record<string, number> = {
   zh: 7,
@@ -38,7 +38,6 @@ export const translationIssues: Record<string, number> = {
   fr: 11,
   de: 12,
   ru: 13,
-  ar: 14,
   vi: 15,
   hi: 16
 }

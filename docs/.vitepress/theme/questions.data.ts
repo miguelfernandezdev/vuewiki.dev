@@ -10,7 +10,7 @@ export interface QuestionData {
   summary: string
 }
 
-export default createContentLoader('{,es/}q/*.md', {
+export default createContentLoader('{,es/,ar/}q/*.md', {
   transform(rawData): QuestionData[] {
     return rawData
       .map((page) => ({
@@ -19,7 +19,7 @@ export default createContentLoader('{,es/}q/*.md', {
         difficulty: page.frontmatter.difficulty as string,
         tags: (page.frontmatter.tags || []) as string[],
         url: page.url,
-        locale: page.url.startsWith('/es/') ? 'es' : 'en',
+        locale: page.url.startsWith('/es/') ? 'es' : page.url.startsWith('/ar/') ? 'ar' : 'en',
         summary: (page.frontmatter.summary as string) ?? ''
       }))
       .sort((a, b) => a.order - b.order) as QuestionData[]
