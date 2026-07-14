@@ -15,7 +15,8 @@ interface QuestionMeta {
 export function buildJsonLdHeads(meta: QuestionMeta): HeadConfig[] {
   const heads: HeadConfig[] = []
   const isEs = meta.relativePath.startsWith('es/')
-  const lang = isEs ? 'es' : 'en'
+  const isAr = meta.relativePath.startsWith('ar/')
+  const lang = isEs ? 'es' : isAr ? 'ar' : 'en'
   const slug = meta.relativePath.replace(/\.md$/, '').replaceAll('/', '-')
   const ogImageUrl = meta.difficulty
     ? `${siteUrl}/og-${slug}.png`
@@ -47,8 +48,8 @@ export function buildJsonLdHeads(meta: QuestionMeta): HeadConfig[] {
     article.dateModified = new Date(meta.lastUpdated).toISOString()
   }
 
-  const homeName = isEs ? 'Inicio' : 'Home'
-  const homeUrl = isEs ? `${siteUrl}/es/` : `${siteUrl}/`
+  const homeName = isEs ? 'Inicio' : isAr ? 'الرئيسية' : 'Home'
+  const homeUrl = isEs ? `${siteUrl}/es/` : isAr ? `${siteUrl}/ar/` : `${siteUrl}/`
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

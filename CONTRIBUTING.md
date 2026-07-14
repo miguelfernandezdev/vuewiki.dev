@@ -70,7 +70,7 @@ If your question needs a new tag, propose it in the PR description.
 
 English is the source of truth. Translated files live in `docs/{lang}/q/` mirroring `docs/q/`.
 
-Currently supported: English (en), Spanish (es). Looking for contributors for: Chinese (zh), Portuguese (pt), Japanese (ja), Korean (ko), French (fr), German (de), Russian (ru), Arabic (ar), Vietnamese (vi), Hindi (hi). See the [translation issues](https://github.com/miguelfernandezdev/vuewiki.dev/issues?q=label%3Aenhancement+i18n) for details.
+Currently supported: English (en), Spanish (es), Arabic (ar). Looking for contributors for: Chinese (zh), Portuguese (pt), Japanese (ja), Korean (ko), French (fr), German (de), Russian (ru), Vietnamese (vi), Hindi (hi). See the [translation issues](https://github.com/miguelfernandezdev/vuewiki.dev/issues?q=label%3Aenhancement+i18n) for details.
 
 1. Pick a question file from `docs/{lang}/q/` that still has English content or needs improvement.
 1. Translate the markdown body. Keep code examples in English, translate surrounding text.

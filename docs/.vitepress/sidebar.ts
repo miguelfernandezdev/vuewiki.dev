@@ -128,6 +128,46 @@ const TAG_LABELS_ES: Record<string, string> = {
   teleport: 'Teleport'
 }
 
+const TAG_LABELS_AR: Record<string, string> = {
+  core: 'الأساسيات',
+  'composition-api': 'Composition API',
+  reactivity: 'التفاعلية',
+  directives: 'التوجيهات',
+  components: 'المكونات',
+  lifecycle: 'دورة الحياة',
+  'state-management': 'إدارة الحالة',
+  'vue-router': 'Vue Router',
+  composables: 'Composables',
+  typescript: 'TypeScript',
+  testing: 'الاختبار',
+  performance: 'الأداء',
+  architecture: 'البنية المعمارية',
+  nuxt: 'Nuxt',
+  ssr: 'SSR',
+  errors: 'الأخطاء الشائعة',
+  'error-handling': 'معالجة الأخطاء',
+  tooling: 'الأدوات',
+  forms: 'النماذج',
+  animation: 'الرسوم المتحركة',
+  styling: 'التنسيق',
+  migration: 'الترحيل',
+  'data-fetching': 'جلب البيانات',
+  debugging: 'تصحيح الأخطاء',
+  security: 'الأمان',
+  accessibility: 'إمكانية الوصول',
+  pinia: 'Pinia',
+  vite: 'Vite',
+  vitest: 'Vitest',
+  vueuse: 'VueUse',
+  vuex: 'Vuex',
+  watchers: 'المراقبون',
+  'v-model': 'v-model',
+  'provide-inject': 'Provide/Inject',
+  slots: 'Slots',
+  suspense: 'Suspense',
+  teleport: 'Teleport'
+}
+
 function parseFrontmatter(content: string): QuestionFrontmatter | null {
   const match = content.match(/^---\n([\s\S]*?)\n---/)
   if (!match) return null
@@ -171,7 +211,7 @@ function buildSidebarForLocale(
     })
   }
 
-  const urlPrefix = subdir.startsWith('es/') ? '/es' : ''
+  const urlPrefix = subdir.startsWith('es/') ? '/es' : subdir.startsWith('ar/') ? '/ar' : ''
 
   return [...groups.entries()]
     .sort((a, b) => (TAG_ORDER[a[0]] ?? 99) - (TAG_ORDER[b[0]] ?? 99))
@@ -190,9 +230,11 @@ function buildSidebarForLocale(
 export function generateSidebar(docsDir: string): DefaultTheme.Sidebar {
   const en = buildSidebarForLocale(docsDir, 'q', TAG_LABELS_EN)
   const es = buildSidebarForLocale(docsDir, 'es/q', TAG_LABELS_ES)
+  const ar = buildSidebarForLocale(docsDir, 'ar/q', TAG_LABELS_AR)
 
   return {
     '/q/': en,
-    '/es/q/': es
+    '/es/q/': es,
+    '/ar/q/': ar
   }
 }

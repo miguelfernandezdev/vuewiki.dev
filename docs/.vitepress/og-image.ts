@@ -52,6 +52,40 @@ const TAG_ES: Record<string, string> = {
   tooling: 'herramientas'
 }
 
+const DIFFICULTY_AR: Record<string, string> = {
+  beginner: 'مبتدئ',
+  intermediate: 'متوسط',
+  advanced: 'متقدم'
+}
+
+const BADGE_WIDTHS_AR: Record<string, number> = {
+  beginner: 130,
+  intermediate: 150,
+  advanced: 140
+}
+
+const TAG_AR: Record<string, string> = {
+  accessibility: 'إمكانية الوصول',
+  animation: 'رسوم متحركة',
+  architecture: 'بنية معمارية',
+  components: 'مكونات',
+  core: 'أساسيات',
+  'data-fetching': 'جلب البيانات',
+  debugging: 'تصحيح الأخطاء',
+  directives: 'توجيهات',
+  'error-handling': 'معالجة الأخطاء',
+  errors: 'أخطاء',
+  forms: 'نماذج',
+  lifecycle: 'دورة الحياة',
+  migration: 'ترحيل',
+  performance: 'أداء',
+  reactivity: 'تفاعلية',
+  security: 'أمان',
+  'state-management': 'إدارة الحالة',
+  styling: 'تنسيق',
+  tooling: 'أدوات'
+}
+
 function escapeXml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -97,15 +131,20 @@ export async function generateOgImage(
   }
 
   const isEs = lang === 'es'
+  const isAr = lang === 'ar'
   const lines = wordWrap(title, 38)
   const badgeColor = BADGE_COLORS[difficulty] || BADGE_COLORS.beginner
   const badgeWidth = isEs
     ? BADGE_WIDTHS_ES[difficulty] || 180
-    : BADGE_WIDTHS[difficulty] || 130
+    : isAr
+      ? BADGE_WIDTHS_AR[difficulty] || 130
+      : BADGE_WIDTHS[difficulty] || 130
   const diffLabel = isEs
     ? DIFFICULTY_ES[difficulty] || difficulty.toUpperCase()
-    : difficulty.toUpperCase()
-  const translatedTags = isEs ? tags.map((t) => TAG_ES[t] || t) : tags
+    : isAr
+      ? DIFFICULTY_AR[difficulty] || difficulty.toUpperCase()
+      : difficulty.toUpperCase()
+  const translatedTags = isEs ? tags.map((t) => TAG_ES[t] || t) : isAr ? tags.map((t) => TAG_AR[t] || t) : tags
   const tagsText = translatedTags.join('  ·  ')
 
   const data: Record<string, string> = {
