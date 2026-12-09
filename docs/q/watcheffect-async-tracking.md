@@ -6,6 +6,8 @@ tags: ['reactivity', 'errors', 'watchers']
 summary: 'watchEffect only tracks dependencies during synchronous execution. After the first await, Vue stops tracking. Any refs accessed after that are invisible.'
 ---
 
+[简体中文](/zh/q/watcheffect-async-tracking)
+
 Because [watchEffect](https://vuejs.org/api/reactivity-core.html#watcheffect) only tracks dependencies during **synchronous** execution. After the first `await`, Vue stops tracking. Any reactive property accessed after that point is invisible to the watcher.
 
 <img src="/diagrams/en/watcheffect-async-tracking.svg" alt="Flowchart showing watchEffect tracks dependencies in sync code but stops tracking after an await boundary" style="max-width: 100%;" />

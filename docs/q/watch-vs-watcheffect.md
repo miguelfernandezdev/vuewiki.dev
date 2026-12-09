@@ -6,6 +6,8 @@ tags: ['reactivity', 'composition-api', 'watchers']
 summary: 'watch specifies explicit sources and gives old/new values. watchEffect auto-tracks dependencies and runs immediately. watch is more predictable for complex logic.'
 ---
 
+[简体中文](/zh/q/watch-vs-watcheffect)
+
 Both run code in response to reactive changes, but they differ in **how you tell Vue what to watch** and **when they first run**.
 
 <img src="/diagrams/en/watch-vs-watcheffect.svg" alt="Comparison diagram: watch uses explicit source and is lazy with old/new values, watchEffect auto-tracks and runs immediately" style="max-width: 100%;" />
